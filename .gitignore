@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Local secrets & database credentials
+*.local.json
+*.dpapi
+.env
+.env.*
+
+# Runtime outputs & OS artifacts
+outputs/
+.DS_Store
+Thumbs.db
+.pytest_cache/
+.vscode/
+.idea/

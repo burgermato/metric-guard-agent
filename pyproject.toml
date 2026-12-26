@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metric-guard-agent"
+version = "0.2.0"
+description = "Deterministic statistical guardrails, Agent Skill, MCP Server, and interactive demo for metric anomaly detection and human-reviewed attribution."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Zhaohua Xu" }
+]
+keywords = ["anomaly-detection", "mcp", "agent-skill", "data-analytics", "statistics", "streamlit"]
+dependencies = []
+
+[project.optional-dependencies]
+demo = [
+    "streamlit>=1.50.0",
+    "pandas>=2.0.0",
+    "plotly>=5.18.0",
+]
+
+[project.scripts]
+metric-guard = "metric_guard.cli:main"
+metric-guard-mcp = "metric_guard.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

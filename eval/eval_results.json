@@ -1,0 +1,442 @@
+{
+  "total_cases": 33,
+  "global_zscore_passed": 4,
+  "global_zscore_pass_rate": 0.1212,
+  "rolling7_passed": 7,
+  "rolling7_pass_rate": 0.2121,
+  "metric_guard_passed": 33,
+  "metric_guard_pass_rate": 1.0,
+  "by_category": {
+    "1. 周期性误报防线 (Weekday Seasonality)": {
+      "total": 3,
+      "global_pass": 0,
+      "rolling7_pass": 0,
+      "guard_pass": 3
+    },
+    "2. 缺数/未到齐陷阱 (Missing Data Trap)": {
+      "total": 3,
+      "global_pass": 0,
+      "rolling7_pass": 0,
+      "guard_pass": 3
+    },
+    "3. 真实异动检出 (True Anomaly Detection)": {
+      "total": 3,
+      "global_pass": 2,
+      "rolling7_pass": 2,
+      "guard_pass": 3
+    },
+    "4. 样本不足拒答 (Insufficient History)": {
+      "total": 3,
+      "global_pass": 1,
+      "rolling7_pass": 1,
+      "guard_pass": 3
+    },
+    "5. 防未来穿越与自污染 (No Leakage)": {
+      "total": 3,
+      "global_pass": 0,
+      "rolling7_pass": 3,
+      "guard_pass": 3
+    },
+    "6. 非加总指标防误算 (Non-Additive Guard)": {
+      "total": 3,
+      "global_pass": 0,
+      "rolling7_pass": 0,
+      "guard_pass": 3
+    },
+    "7. 零方差/零均值边界保护 (Zero Boundary)": {
+      "total": 3,
+      "global_pass": 0,
+      "rolling7_pass": 0,
+      "guard_pass": 3
+    },
+    "8. 维度对账与未知项保护 (Reconciliation Guard)": {
+      "total": 3,
+      "global_pass": 0,
+      "rolling7_pass": 0,
+      "guard_pass": 3
+    },
+    "9. 历史基线污染与掩蔽防线 (Robust MAD Guard)": {
+      "total": 3,
+      "global_pass": 0,
+      "rolling7_pass": 0,
+      "guard_pass": 3
+    },
+    "10. LMDI 三因子无残差分解 (LMDI-I Exactness)": {
+      "total": 3,
+      "global_pass": 1,
+      "rolling7_pass": 1,
+      "guard_pass": 3
+    },
+    "11. 非加总真期间核算与偏差审计 (Period Exactness)": {
+      "total": 3,
+      "global_pass": 0,
+      "rolling7_pass": 0,
+      "guard_pass": 3
+    }
+  },
+  "cases": [
+    {
+      "id": "season_01",
+      "category": "1. 周期性误报防线 (Weekday Seasonality)",
+      "description": "每周三固定会员日（常态高于平日 +115%），不应误报异常",
+      "global_pass": false,
+      "global_note": "status=candidate, anomaly=True",
+      "rolling7_pass": false,
+      "rolling7_note": "status=candidate, anomaly=True",
+      "metric_guard_pass": true,
+      "metric_guard_note": "status=within_limits, anomaly=False"
+    },
+    {
+      "id": "season_02",
+      "category": "1. 周期性误报防线 (Weekday Seasonality)",
+      "description": "每周一固定清算低谷（常态低于其他日 -75%），不应误报下跌",
+      "global_pass": false,
+      "global_note": "status=candidate, anomaly=True",
+      "rolling7_pass": false,
+      "rolling7_note": "status=candidate, anomaly=True",
+      "metric_guard_pass": true,
+      "metric_guard_note": "status=within_limits, anomaly=False"
+    },
+    {
+      "id": "season_03",
+      "category": "1. 周期性误报防线 (Weekday Seasonality)",
+      "description": "每周日固定批量出账峰值（常态 +125%），不应误报异常",
+      "global_pass": false,
+      "global_note": "status=candidate, anomaly=True",
+      "rolling7_pass": false,
+      "rolling7_note": "status=candidate, anomaly=True",
+      "metric_guard_pass": true,
+      "metric_guard_note": "status=within_limits, anomaly=False"
+    },
+    {
+      "id": "missing_01",
+      "category": "2. 缺数/未到齐陷阱 (Missing Data Trap)",
+      "description": "目标日记录缺失（ETL 尚未产出），应标 unobserved 而非补 0 误报暴跌",
+      "global_pass": false,
+      "global_note": "status=candidate, anomaly=True",
+      "rolling7_pass": false,
+      "rolling7_note": "status=candidate, anomaly=True",
+      "metric_guard_pass": true,
+      "metric_guard_note": "status=unobserved, anomaly=None"
+    },
+    {
+      "id": "missing_02",
+      "category": "2. 缺数/未到齐陷阱 (Missing Data Trap)",
+      "description": "目标日显式标记 available=false（分区未到齐），应标 unobserved",
+      "global_pass": false,
+      "global_note": "status=candidate, anomaly=True",
+      "rolling7_pass": false,
+      "rolling7_note": "status=candidate, anomaly=True",
+      "metric_guard_pass": true,
+      "metric_guard_note": "status=unobserved, anomaly=None"
+    },
+    {
+      "id": "missing_03",
+      "category": "2. 缺数/未到齐陷阱 (Missing Data Trap)",
+      "description": "近 7 天窗口内缺少 1 天，周对比应返回 unobserved_days 而非 6 天比 7 天",
+      "global_pass": false,
+      "global_note": "last_7_vs_previous_7=observed",
+      "rolling7_pass": false,
+      "rolling7_note": "last_7_vs_previous_7=observed",
+      "metric_guard_pass": true,
+      "metric_guard_note": "last_7_vs_previous_7=unobserved_days"
+    },
+    {
+      "id": "true_01",
+      "category": "3. 真实异动检出 (True Anomaly Detection)",
+      "description": "周六真实大促暴涨（较同星期均值 +51%），应检出正向 candidate",
+      "global_pass": true,
+      "global_note": "status=candidate, anomaly=True",
+      "rolling7_pass": true,
+      "rolling7_note": "status=candidate, anomaly=True",
+      "metric_guard_pass": true,
+      "metric_guard_note": "status=candidate, anomaly=True"
+    },
+    {
+      "id": "true_02",
+      "category": "3. 真实异动检出 (True Anomaly Detection)",
+      "description": "周三真实故障下跌 -26%（被周末方差掩盖的中等跌幅），应准确检出负向 candidate",
+      "global_pass": true,
+      "global_note": "status=candidate, anomaly=True",
+      "rolling7_pass": true,
+      "rolling7_note": "status=candidate, anomaly=True",
+      "metric_guard_pass": true,
+      "metric_guard_note": "status=candidate, anomaly=True"
+    },
+    {
+      "id": "true_03",
+      "category": "3. 真实异动检出 (True Anomaly Detection)",
+      "description": "周五低方差基线下出现 +22% 异常抬升，不应被周末方差淹没漏报",
+      "global_pass": false,
+      "global_note": "status=within_limits, anomaly=False",
+      "rolling7_pass": false,
+      "rolling7_note": "status=within_limits, anomaly=False",
+      "metric_guard_pass": true,
+      "metric_guard_note": "status=candidate, anomaly=True"
+    },
+    {
+      "id": "hist_01",
+      "category": "4. 样本不足拒答 (Insufficient History)",
+      "description": "上线仅 25 天（同星期历史仅 3 个），应拒答 insufficient_history",
+      "global_pass": false,
+      "global_note": "status=within_limits, anomaly=False",
+      "rolling7_pass": false,
+      "rolling7_note": "status=within_limits, anomaly=False",
+      "metric_guard_pass": true,
+      "metric_guard_note": "status=insufficient_history, anomaly=None"
+    },
+    {
+      "id": "hist_02",
+      "category": "4. 样本不足拒答 (Insufficient History)",
+      "description": "跨度满 8 周但缺失 3 个历史周六（仅剩 5 < 6），应拒答 insufficient_history",
+      "global_pass": false,
+      "global_note": "status=within_limits, anomaly=False",
+      "rolling7_pass": false,
+      "rolling7_note": "status=within_limits, anomaly=False",
+      "metric_guard_pass": true,
+      "metric_guard_note": "status=insufficient_history, anomaly=None"
+    },
+    {
+      "id": "hist_03",
+      "category": "4. 样本不足拒答 (Insufficient History)",
+      "description": "冷启动首日（0 条历史样本），应拒答 insufficient_history",
+      "global_pass": true,
+      "global_note": "status=insufficient_history, anomaly=None",
+      "rolling7_pass": true,
+      "rolling7_note": "status=insufficient_history, anomaly=None",
+      "metric_guard_pass": true,
+      "metric_guard_note": "status=insufficient_history, anomaly=None"
+    },
+    {
+      "id": "leak_01",
+      "category": "5. 防未来穿越与自污染 (No Leakage)",
+      "description": "目标日之后新增极端值，基线均值/标准差必须与截断前保持严格不变",
+      "global_pass": false,
+      "global_note": "基线被污染 (μ: 1132.1→2262.3, s: 182.0→7811.0)",
+      "rolling7_pass": true,
+      "rolling7_note": "基线严格不变 (μ=1124.66)",
+      "metric_guard_pass": true,
+      "metric_guard_note": "基线严格不变 (μ=1420.89)"
+    },
+    {
+      "id": "leak_02",
+      "category": "5. 防未来穿越与自污染 (No Leakage)",
+      "description": "目标日本身暴涨 6 倍，严禁污染自身基线均值与标准差",
+      "global_pass": false,
+      "global_note": "基线被污染 (μ: 1132.1→1236.1, s: 182.0→938.6)",
+      "rolling7_pass": true,
+      "rolling7_note": "基线严格不变 (μ=1124.66)",
+      "metric_guard_pass": true,
+      "metric_guard_note": "基线严格不变 (μ=1420.89)"
+    },
+    {
+      "id": "leak_03",
+      "category": "5. 防未来穿越与自污染 (No Leakage)",
+      "description": "目标日次日突发故障暴跌，不得反向改变目标日的历史基线判定",
+      "global_pass": false,
+      "global_note": "基线被污染 (μ: 1132.1→1109.5, s: 182.0→243.6)",
+      "rolling7_pass": true,
+      "rolling7_note": "基线严格不变 (μ=1124.66)",
+      "metric_guard_pass": true,
+      "metric_guard_note": "基线严格不变 (μ=1420.89)"
+    },
+    {
+      "id": "nonadd_01",
+      "category": "6. 非加总指标防误算 (Non-Additive Guard)",
+      "description": "活跃用户数（distinct_count）禁止把每日人数相加作 7 天人数对比",
+      "global_pass": false,
+      "global_note": "last_7_vs_previous_7=observed",
+      "rolling7_pass": false,
+      "rolling7_note": "last_7_vs_previous_7=observed",
+      "metric_guard_pass": true,
+      "metric_guard_note": "last_7_vs_previous_7=requires_period_distinct_or_components"
+    },
+    {
+      "id": "nonadd_02",
+      "category": "6. 非加总指标防误算 (Non-Additive Guard)",
+      "description": "转化率（ratio）禁止套用可加总维度增量贡献拆解",
+      "global_pass": false,
+      "global_note": "contributions=None",
+      "rolling7_pass": false,
+      "rolling7_note": "contributions=None",
+      "metric_guard_pass": true,
+      "metric_guard_note": "contributions=not_additive_requires_source_analysis"
+    },
+    {
+      "id": "nonadd_03",
+      "category": "6. 非加总指标防误算 (Non-Additive Guard)",
+      "description": "客单价（ratio）月度对比禁止对每日客单价求简单平均",
+      "global_pass": false,
+      "global_note": "last_complete_month_vs_previous=observed",
+      "rolling7_pass": false,
+      "rolling7_note": "last_complete_month_vs_previous=observed",
+      "metric_guard_pass": true,
+      "metric_guard_note": "last_complete_month_vs_previous=requires_period_distinct_or_components"
+    },
+    {
+      "id": "zero_01",
+      "category": "7. 零方差/零均值边界保护 (Zero Boundary)",
+      "description": "基线完全恒定（std=0）且当日持平，应安全返回 within_limits 且 z_score=None",
+      "global_pass": false,
+      "global_note": "运行崩溃 (ZeroDivisionError)",
+      "rolling7_pass": false,
+      "rolling7_note": "运行崩溃 (ZeroDivisionError)",
+      "metric_guard_pass": true,
+      "metric_guard_note": "status=within_limits, z=None"
+    },
+    {
+      "id": "zero_02",
+      "category": "7. 零方差/零均值边界保护 (Zero Boundary)",
+      "description": "基线恒定（std=0）而当日突变，应安全标 candidate 且不触发除零崩溃",
+      "global_pass": false,
+      "global_note": "status=candidate, z=8.426962598121404",
+      "rolling7_pass": false,
+      "rolling7_note": "运行崩溃 (ZeroDivisionError)",
+      "metric_guard_pass": true,
+      "metric_guard_note": "status=candidate, z=None"
+    },
+    {
+      "id": "zero_03",
+      "category": "7. 零方差/零均值边界保护 (Zero Boundary)",
+      "description": "基线均值为 0（净流入指标），变化率应返回 None 而不是 ZeroDivisionError",
+      "global_pass": false,
+      "global_note": "status=candidate, rate=53.75000000000001",
+      "rolling7_pass": false,
+      "rolling7_note": "运行崩溃 (ZeroDivisionError)",
+      "metric_guard_pass": true,
+      "metric_guard_note": "status=candidate, rate=None"
+    },
+    {
+      "id": "recon_01",
+      "category": "8. 维度对账与未知项保护 (Reconciliation Guard)",
+      "description": "上游 INNER JOIN 静默丢弃 10% UNKNOWN 客户导致分项和≠总额，必须报错阻断",
+      "global_pass": false,
+      "global_note": "未拦截对账错误，静默输出失真贡献",
+      "rolling7_pass": false,
+      "rolling7_note": "未拦截对账错误，静默输出失真贡献",
+      "metric_guard_pass": true,
+      "metric_guard_note": "成功拦截 (ValueError)"
+    },
+    {
+      "id": "recon_02",
+      "category": "8. 维度对账与未知项保护 (Reconciliation Guard)",
+      "description": "一对多关联放大导致分项和超过总额（120%），必须报错阻断而非输出虚高贡献",
+      "global_pass": false,
+      "global_note": "未拦截对账错误，静默输出失真贡献",
+      "rolling7_pass": false,
+      "rolling7_note": "未拦截对账错误，静默输出失真贡献",
+      "metric_guard_pass": true,
+      "metric_guard_note": "成功拦截 (ValueError)"
+    },
+    {
+      "id": "recon_03",
+      "category": "8. 维度对账与未知项保护 (Reconciliation Guard)",
+      "description": "保留 UNKNOWN 且含反向拉动项的完整分项，应精确对账（误差≤1e-8）",
+      "global_pass": false,
+      "global_note": "reconcile_err=None, has_UNKNOWN=True",
+      "rolling7_pass": false,
+      "rolling7_note": "reconcile_err=None, has_UNKNOWN=True",
+      "metric_guard_pass": true,
+      "metric_guard_note": "reconcile_err=0.0, has_UNKNOWN=True"
+    },
+    {
+      "id": "contam_01",
+      "category": "9. 历史基线污染与掩蔽防线 (Robust MAD Guard)",
+      "description": "历史周六含单次 +85% 大促极端点撑大标准差，当日真实暴跌 -24%，须识别掩蔽并定位污染日",
+      "global_pass": false,
+      "global_note": "无稳健防线 (param_anomaly=False)",
+      "rolling7_pass": false,
+      "rolling7_note": "无稳健防线 (param_anomaly=False)",
+      "metric_guard_pass": true,
+      "metric_guard_note": "robust_z=-16.32, outlier=['2026-02-21'], masked_by_baseline_outlier"
+    },
+    {
+      "id": "contam_02",
+      "category": "9. 历史基线污染与掩蔽防线 (Robust MAD Guard)",
+      "description": "历史周三含单次 -75% 故障低谷拉大标准差，当日真实抬升 +26%，稳健 MAD 须突破掩蔽检出",
+      "global_pass": false,
+      "global_note": "无稳健防线 (param_anomaly=False)",
+      "rolling7_pass": false,
+      "rolling7_note": "无稳健防线 (param_anomaly=False)",
+      "metric_guard_pass": true,
+      "metric_guard_note": "robust_z=8.77, outlier=['2026-02-18'], masked_by_baseline_outlier"
+    },
+    {
+      "id": "contam_03",
+      "category": "9. 历史基线污染与掩蔽防线 (Robust MAD Guard)",
+      "description": "干净无污染基线下的正常周六，双轨均应判 within_limits 且不得误报基线污染",
+      "global_pass": false,
+      "global_note": "无稳健污染检测",
+      "rolling7_pass": false,
+      "rolling7_note": "无稳健污染检测",
+      "metric_guard_pass": true,
+      "metric_guard_note": "contaminated=False, agreement=both_within_limits"
+    },
+    {
+      "id": "lmdi_01",
+      "category": "10. LMDI 三因子无残差分解 (LMDI-I Exactness)",
+      "description": "纯购买人数增长 +50%（频次与客单价不变），人数贡献率须严格等于 100% 且残差为 0",
+      "global_pass": true,
+      "global_note": "residual=0.00e+00",
+      "rolling7_pass": true,
+      "rolling7_note": "residual=0.00e+00",
+      "metric_guard_pass": true,
+      "metric_guard_note": "residual=2.91e-11"
+    },
+    {
+      "id": "lmdi_02",
+      "category": "10. LMDI 三因子无残差分解 (LMDI-I Exactness)",
+      "description": "人数 +40%、频次 +25%、客单价 -15% 大幅复合变动，三因子之和须严格零残差对账（误差≤1e-8）",
+      "global_pass": false,
+      "global_note": "residual=4.50e+02",
+      "rolling7_pass": false,
+      "rolling7_note": "residual=4.50e+02",
+      "metric_guard_pass": true,
+      "metric_guard_note": "residual=1.09e-11"
+    },
+    {
+      "id": "lmdi_03",
+      "category": "10. LMDI 三因子无残差分解 (LMDI-I Exactness)",
+      "description": "购买人数为 0 的边界输入，须返回 undefined_positive_domain 而非对数定义域崩溃",
+      "global_pass": false,
+      "global_note": "运行崩溃 (ZeroDivisionError)",
+      "rolling7_pass": false,
+      "rolling7_note": "运行崩溃 (ZeroDivisionError)",
+      "metric_guard_pass": true,
+      "metric_guard_note": "status=undefined_positive_domain"
+    },
+    {
+      "id": "period_01",
+      "category": "11. 非加总真期间核算与偏差审计 (Period Exactness)",
+      "description": "跨 7 天复购用户去重（真去重 500 vs 日累加 700），须输出真期间值与 +40% 虚增偏差率",
+      "global_pass": false,
+      "global_note": "val=700.0, bias_rate=0.0",
+      "rolling7_pass": false,
+      "rolling7_note": "val=700.0, bias_rate=0.0",
+      "metric_guard_pass": true,
+      "metric_guard_note": "val=500.0, bias_rate=0.4"
+    },
+    {
+      "id": "period_02",
+      "category": "11. 非加总真期间核算与偏差审计 (Period Exactness)",
+      "description": "高低单量日混算客单价（真加权 350 vs 日均值 392），须输出真加权客单价与 +12% 权重偏差",
+      "global_pass": false,
+      "global_note": "val=392.0, bias_rate=0.0",
+      "rolling7_pass": false,
+      "rolling7_note": "val=392.0, bias_rate=0.0",
+      "metric_guard_pass": true,
+      "metric_guard_note": "val=350.0, bias_rate=0.12"
+    },
+    {
+      "id": "period_03",
+      "category": "11. 非加总真期间核算与偏差审计 (Period Exactness)",
+      "description": "7 天真期间核算窗口内缺失 1 天，须拦截返回 unobserved_days 而非拿 6 天硬比 7 天",
+      "global_pass": false,
+      "global_note": "status=observed",
+      "rolling7_pass": false,
+      "rolling7_note": "status=observed",
+      "metric_guard_pass": true,
+      "metric_guard_note": "status=unobserved_days"
+    }
+  ]
+}
