@@ -1,0 +1,167 @@
+<mxfile host="app.diagrams.net" modified="2026-12-26T03:46:00.000Z" agent="MetricGuard" version="24.7.17" type="device">
+  <diagram id="metric-guard-mcm-paper" name="MetricGuard Structure">
+    <mxGraphModel dx="1320" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- (a) Cream Panel -->
+        <mxCell id="pa" value="" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#fdf5d7;strokeColor=#8c7a3e;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="22" y="18" width="286" height="362" as="geometry" />
+        </mxCell>
+        <mxCell id="pa_brand" value="&lt;b style=&quot;font-size:18px;&quot;&gt;MetricGuard&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#64748b&quot; style=&quot;font-size:10px;&quot;&gt;经营指标统计学防线引擎&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b59a4a;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="48" y="36" width="232" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="pa_src" value="&lt;b&gt;SQLite 零售基准库 / 业务 CSV&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8d878;strokeColor=#b58900;fontColor=#111827;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="58" y="118" width="212" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="pa_sub" value="&lt;b&gt;只读审计与口径保护&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=6;dashed=1;dashPattern=5 3;fillColor=#fffdf5;strokeColor=#8c7a3e;fontColor=#6b5b25;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="194" width="248" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="pa_u" value="保留 UNKNOWN&lt;br/&gt;阻断丢数" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fef9e7;strokeColor=#a1883c;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="50" y="228" width="108" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="pa_m" value="缺失日不补零&lt;br/&gt;标 unobserved" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fef9e7;strokeColor=#a1883c;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="168" y="228" width="108" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="pa_ro" value="PRAGMA query_only · 参数化防注入" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fef9e7;strokeColor=#a1883c;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="50" y="282" width="226" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="pa_cap" value="&lt;b&gt;(a) 数据接入与只读质量审计&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="22" y="348" width="286" height="26" as="geometry" />
+        </mxCell>
+
+        <!-- (e) Sage Panel -->
+        <mxCell id="pe" value="" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#e7f3e7;strokeColor=#4f7d58;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="22" y="398" width="286" height="248" as="geometry" />
+        </mxCell>
+        <mxCell id="pe_1" value="&lt;b&gt;11 类 33 题合规 Eval&lt;/b&gt;&lt;br/&gt;(33/33 · 19 项单测 CI)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#cbe5c8;strokeColor=#4f7d58;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="74" y="420" width="212" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="pe_2" value="&lt;b&gt;只读 MCP Server &amp;amp; Skill&lt;/b&gt;&lt;br/&gt;(6 只读工具 · 五步 SOP)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#cbe5c8;strokeColor=#4f7d58;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="74" y="482" width="212" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="pe_3" value="&lt;b&gt;Streamlit 分析台 &amp;amp; CLI&lt;/b&gt;&lt;br/&gt;(控制图 · 瀑布图 · CSV)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#cbe5c8;strokeColor=#4f7d58;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="74" y="544" width="212" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="pe_cap" value="&lt;b&gt;(e) 防线合规评测与交付接口&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="22" y="614" width="286" height="26" as="geometry" />
+        </mxCell>
+
+        <!-- (b) Blush Panel -->
+        <mxCell id="pb" value="" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#fde4e7;strokeColor=#a65963;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="332" y="18" width="806" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="pb_l" value="&lt;b&gt;双轨同星期基线检测 (Dual-Track Baseline)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=5;dashed=1;fillColor=#fff5f6;strokeColor=#a65963;fontColor=#7c2d38;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="348" y="30" width="522" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="pb_r1a" value="同星期 8 周过去基线" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9cfd5;strokeColor=#9e4f5a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="366" y="60" width="158" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="pb_r1b" value="参数法：μ ± 2s (ddof=1)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9cfd5;strokeColor=#9e4f5a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="60" width="218" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="pb_r2a" value="抗历史大促污染" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9cfd5;strokeColor=#9e4f5a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="366" y="100" width="158" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="pb_r2b" value="稳健法：Median ± 3σ_MAD" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9cfd5;strokeColor=#9e4f5a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="100" width="218" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="pb_r3a" value="方差膨胀比校验" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9cfd5;strokeColor=#9e4f5a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="366" y="140" width="158" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="pb_r3b" value="掩蔽预警 (s / σ_MAD)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9cfd5;strokeColor=#9e4f5a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="140" width="218" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="pb_r" value="&lt;b&gt;趋势背景与防穿越&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=5;dashed=1;fillColor=#fff5f6;strokeColor=#a65963;fontColor=#7c2d38;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="892" y="30" width="228" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="pb_t1" value="近 7 天 / 完整月趋势对照" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9cfd5;strokeColor=#9e4f5a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="914" y="66" width="184" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pb_t2" value="严格 d &lt; t 截断防穿越" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9cfd5;strokeColor=#9e4f5a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="914" y="130" width="184" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pb_cap" value="&lt;b&gt;(b) 模块一：双轨同星期异动检测与历史基线污染预警&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="332" y="186" width="806" height="26" as="geometry" />
+        </mxCell>
+
+        <!-- (c) Sky Panel -->
+        <mxCell id="pc" value="" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#e1effb;strokeColor=#4a7da8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="332" y="232" width="806" height="202" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_in" value="&lt;b&gt;归因结构输入&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=5;dashed=1;fillColor=#f3f9ff;strokeColor=#4a7da8;fontColor=#1e4d75;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="350" y="254" width="186" height="136" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_in1" value="乘积恒等式：U × F × A" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#c5dff7;strokeColor=#3f6f99;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="364" y="288" width="158" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_in2" value="人 / 货 / 场 同基线分项" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#c5dff7;strokeColor=#3f6f99;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="364" y="338" width="158" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_mid" value="&lt;b&gt;LMDI-I 零残差分解 &amp;amp; 维度对账核&lt;/b&gt;&lt;br/&gt;购买人数 (U) · 人均频次 (F) · 客单价 (A)&lt;br/&gt;L(S₁, S₀) 对数平均权重 → ΣΔᵢ = ΔS (误差 ≤ 10⁻⁸)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="590" y="260" width="306" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_out" value="&lt;b&gt;严格对账归因&lt;/b&gt;&lt;br/&gt;LMDI 瀑布图 &amp;amp;&lt;br/&gt;人货场贡献表" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#c5dff7;strokeColor=#3f6f99;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="972" y="288" width="144" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="pc_cap" value="&lt;b&gt;(c) 模块二：LMDI-I 三因子无残差分解与严格人货场对账&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="332" y="402" width="806" height="26" as="geometry" />
+        </mxCell>
+
+        <!-- (d) Periwinkle Panel -->
+        <mxCell id="pd" value="" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#e4e7fb;strokeColor=#5c65a6;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="332" y="448" width="806" height="198" as="geometry" />
+        </mxCell>
+        <mxCell id="pd_l1" value="活跃用户数 (DAU)&lt;br/&gt;distinct_count" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#cfd5f7;strokeColor=#545d9c;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="468" width="138" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="pd_l2" value="真期间 SQL 核算&lt;br/&gt;COUNT(DISTINCT)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#cfd5f7;strokeColor=#545d9c;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="516" y="468" width="166" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="pd_l3" value="客单价 (AOV)&lt;br/&gt;ratio" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#cfd5f7;strokeColor=#545d9c;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="350" y="542" width="138" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="pd_l4" value="期间加权核算&lt;br/&gt;SUM(GMV)/SUM(Orders)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#cfd5f7;strokeColor=#545d9c;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="516" y="542" width="166" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="pd_mid" value="&lt;b&gt;朴素日聚合偏差审计&lt;/b&gt;&lt;br/&gt;量化日累加虚增 (+181%)&lt;br/&gt;与增速扭曲 (pp)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#cfd5f7;strokeColor=#545d9c;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="716" y="496" width="164" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="pd_r1" value="SQL 轨迹 + 证据 SHA-256" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#cfd5f7;strokeColor=#545d9c;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="916" y="462" width="196" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="pd_r2" value="默认 pending_human_review" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#cfd5f7;strokeColor=#545d9c;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="916" y="514" width="196" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="pd_r3" value="&lt;b&gt;人工复核签收与业务定因&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#cfd5f7;strokeColor=#545d9c;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="916" y="566" width="196" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="pd_cap" value="&lt;b&gt;(d) 模块三：非加总真期间 SQL 审计与人工复核闭环 (HITL)&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="332" y="614" width="806" height="26" as="geometry" />
+        </mxCell>
+
+        <!-- Figure Title -->
+        <mxCell id="fig_cap" value="&lt;b style=&quot;font-size:16px;&quot;&gt;Figure 1: MetricGuard 经营指标统计学防线与异动归因总体框架&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="22" y="658" width="1116" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Key Connectors -->
+        <mxCell id="c_a" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#b58900;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="pa_src" target="pa_sub"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c_b1" value="" style="html=1;strokeColor=#9e4f5a;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="pb_r1a" target="pb_r1b"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c_b2" value="" style="html=1;strokeColor=#9e4f5a;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="pb_r2a" target="pb_r2b"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c_b3" value="" style="html=1;strokeColor=#9e4f5a;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="pb_r3a" target="pb_r3b"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c_bt" value="" style="html=1;strokeColor=#9e4f5a;strokeWidth=1.5;startArrow=block;startFill=1;endArrow=block;endFill=1;" edge="1" parent="1" source="pb_t1" target="pb_t2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c_c1" value="" style="html=1;strokeColor=#325b84;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="pc_in" target="pc_mid"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c_c2" value="" style="html=1;strokeColor=#325b84;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="pc_mid" target="pc_out"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c_d1" value="" style="html=1;strokeColor=#4f5899;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="pd_l1" target="pd_l2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c_d2" value="" style="html=1;strokeColor=#4f5899;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="pd_l3" target="pd_l4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c_d3" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#4f5899;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="pd_l2" target="pd_mid"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c_d4" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#4f5899;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="pd_l4" target="pd_mid"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c_d5" value="" style="html=1;strokeColor=#4f5899;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="pd_mid" target="pd_r2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c_d6" value="" style="html=1;strokeColor=#4f5899;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="pd_r1" target="pd_r2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c_d7" value="" style="html=1;strokeColor=#4f5899;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="1" source="pd_r2" target="pd_r3"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

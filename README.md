@@ -28,19 +28,9 @@
 
 ## 系统架构
 
-```mermaid
-flowchart LR
-    D[SQLite 只读库 / 业务 CSV] --> E[MetricGuard 零依赖统计学核心]
-    subgraph E [确定性统计防线引擎]
-        E1[双轨同星期基线<br/>参数 μ±2s + 稳健 Median/MAD 污染检测]
-        E2[零残差因素分解<br/>LMDI-I 三因子 U×F×A + 对称二因子]
-        E3[严格人货场对账<br/>保留 UNKNOWN · 误差≤1e-8]
-        E4[非加总真期间 SQL 审计<br/>COUNT DISTINCT & 加权客单价偏差对比]
-    end
-    E --> W[Streamlit 数据分析台<br/>控制图 · 瀑布图 · 偏差审计 · HITL]
-    E --> M[只读 MCP Server + Agent Skill<br/>挂载 Claude / Cursor / Antigravity]
-    E -. 11 类 33 题边界测试 .-> V[统计学防误判 Eval 基准]
-```
+![MetricGuard 系统架构](docs/architecture.png)
+
+> 可编辑架构源文件：[`docs/architecture.drawio`](docs/architecture.drawio)（可直接导入 [draw.io](https://app.diagrams.net/) 拖拽修改）
 
 ---
 
