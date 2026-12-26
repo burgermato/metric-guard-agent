@@ -45,7 +45,7 @@ def render_markdown_report(evidence: dict[str, Any], top_n: int = 5) -> str:
 
     lines.append(f"# 指标异动诊断报告：{metric['name']}（{target}）")
     lines.append("")
-    lines.append(f"- **复核状态**：`{evidence.get('review_status', 'pending_human_review')}`（AI 仅输出统计证据与待验证线索，不代签业务根因）")
+    lines.append(f"- **复核状态**：`{evidence.get('review_status', 'pending_human_review')}`")
     lines.append(f"- **规则版本**：`{evidence.get('rule_version')}`")
     lines.append(f"- **证据哈希 (SHA-256)**：`{evidence.get('evidence_sha256', '')[:16]}...`")
     lines.append("")
@@ -218,10 +218,10 @@ def render_markdown_report(evidence: dict[str, Any], top_n: int = 5) -> str:
     # 5. Operational clues
     clues = evidence.get("operational_clues")
     if clues:
-        lines.append("## 5. 同期内部线索（待人工核验，非已证实因果）")
+        lines.append("## 5. 同期运营线索（待人工核验）")
         events = clues.get("active_events") or []
         if not events:
-            lines.append("- 同期未查询到已登记的内部活动或系统变更记录；建议人工核查上游链路、价格/库存或外部舆情。")
+            lines.append("- 同期未查询到已登记的内部活动或系统变更记录；建议核查上游链路、价格/库存或外部变化。")
         else:
             lines.append("| 事件ID | 名称 | 类型 | 涉及渠道 | 券核销数 | 备注 |")
             lines.append("| --- | --- | --- | --- | ---: | --- |")
@@ -230,8 +230,6 @@ def render_markdown_report(evidence: dict[str, Any], top_n: int = 5) -> str:
                     f"| {ev['campaign_id']} | {ev['campaign_name']} | {ev['event_type']} "
                     f"| {ev['target_channel']} | {ev['voucher_redemptions']} | {ev['notes']} |"
                 )
-        lines.append("")
-        lines.append(f"> 说明：{clues.get('interpretation_boundary', '')}")
         lines.append("")
 
     # 6. Human Review Stub

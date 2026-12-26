@@ -135,7 +135,7 @@ def build_grounded_summary(parsed: dict[str, Any], artifacts: dict[str, Any]) ->
                 "已标为 `unobserved`，未补零触发虚假暴跌。"
             )
         lines.append("")
-        lines.append("> 注：以上均为统计候选与数据事实，当前复核状态为 `pending_human_review`，请结合业务证据确认。")
+        lines.append("> 复核状态：`pending_human_review`（可切换至单日归因页签收导出）。")
         return "\n".join(lines)
 
     ev = artifacts["analysis"]
@@ -210,7 +210,7 @@ def build_grounded_summary(parsed: dict[str, Any], artifacts: dict[str, Any]) ->
     if clues:
         ev0 = clues[0]
         lines.append(
-            f"- **同期内部线索（待人工核验，非已证实因果）**：`{ev0['campaign_id']} {ev0['campaign_name']}`"
+            f"- **同期运营线索（待核验）**：`{ev0['campaign_id']} {ev0['campaign_name']}`"
             f"（涉及 `{ev0['target_channel']}`，券核销 `{ev0['voucher_redemptions']}`）—— {ev0['notes']}"
         )
     else:

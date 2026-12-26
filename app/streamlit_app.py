@@ -428,7 +428,7 @@ def plot_dimension_bar(rows: list[dict[str, Any]], dim_title: str, unit: str) ->
     df = pd.DataFrame(rows).sort_values("delta", ascending=True)
     colors = ["#ef4444" if v < 0 else "#2563eb" for v in df["delta"]]
     max_abs = max((abs(v) for v in df["delta"]), default=1.0)
-    pad = max_abs * 0.34 if max_abs > 0 else 10.0
+    pad = max_abs * 0.52 if max_abs > 0 else 10.0
 
     fig = go.Figure(
         go.Bar(
@@ -618,8 +618,11 @@ def render_evidence_visuals(evidence: dict[str, Any], key_prefix: str = "day") -
                         tbl = pd.DataFrame(detail["rows"])[
                             ["segment", "current", "baseline_mean", "delta", "signed_contribution_rate"]
                         ].copy()
+                        tbl["current"] = tbl["current"].apply(lambda x: fmt_num(x, 2))
+                        tbl["baseline_mean"] = tbl["baseline_mean"].apply(lambda x: fmt_num(x, 2))
+                        tbl["delta"] = tbl["delta"].apply(lambda x: f"{x:+,.2f}")
+                        tbl["signed_contribution_rate"] = tbl["signed_contribution_rate"].apply(fmt_pct)
                         tbl.columns = ["细分项", "当日值", "基线均值", "增量 Δ", "有符号贡献率"]
-                        tbl["有符号贡献率"] = tbl["有符号贡献率"].apply(fmt_pct)
                         st.dataframe(tbl, width="stretch", hide_index=True)
                         st.caption(f"严格对账误差：`{detail['reconciliation_error']:.2e}`（UNKNOWN 项完整保留）")
 
@@ -649,18 +652,18 @@ def main() -> None:
         st.markdown(
             f"""
             <div class="mg-side-card">
-                <b>订单事实表</b>：{audit['total_rows']:,} 行（重复主键 {audit['duplicate_order_id_count']}）<br/>
+                <b>订单行数</b>：{audit['total_rows']:,} 行 · 重复 {audit['duplicate_order_id_count']}<br/>
                 <b>覆盖区间</b>：{audit['min_date']} ~ {audit['max_date']}<br/>
                 <b>缺失日 (不补零)</b>：<span class="mg-badge amber">{html.escape(missing_str)}</span><br/>
                 <b>UNKNOWN 占比</b>：<span class="mg-badge blue">{audit['unknown_customer_tier_ratio'] * 100:.1f}%</span><br/>
-                <span style="color:#64748b;font-size:0.74rem;">注：开源合成零售基准库，含 5 个预设统计陷阱场景。</span>
+                <span style="color:#64748b;font-size:0.74rem;">内置合成零售基准库 · 5 个典型场景</span>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
         st.divider()
-        with st.expander("🔑 可选：接入大模型润色（仅用于末尾 MCP 演示页）"):
+        with st.expander("🔑 可选：接入 OpenAI 兼容模型"):
             llm_api_key = st.text_input("OpenAI 兼容 API Key", type="password", placeholder="sk-...")
             llm_base_url = st.text_input("Base URL", value="https://api.deepseek.com/v1")
             llm_model = st.text_input("Model", value="deepseek-chat")
@@ -678,14 +681,14 @@ def main() -> None:
         <div class="mg-hero">
             <div class="mg-hero-title">🛡️ MetricGuard — 经营指标统计学防误判与异动归因引擎</div>
             <div class="mg-hero-sub">
-                以经济统计学严谨性为核心：双轨同星期基线（参数 2σ + 稳健 Median/MAD 抗历史大促污染）、LMDI-I 三因子无残差分解（人数×频次×客单价）、非加总真期间 SQL 去重偏差审计与严格人货场对账。
+                双轨同星期基线（参数 2σ + 稳健 Median/MAD）· LMDI-I 三因子无残差分解（人数×频次×客单价）· 非加总真期间 SQL 去重审计 · 严格人货场对账
             </div>
             <div class="mg-pills">
-                <span class="mg-pill">📊 参数 2σ + 稳健 MAD 双轨检测</span>
-                <span class="mg-pill">⚖️ LMDI-I 三因子零残差分解</span>
-                <span class="mg-pill">🧮 真期间 SQL 去重与偏差审计</span>
-                <span class="mg-pill">🧪 防线合规 Eval 33/33</span>
-                <span class="mg-pill">🔌 附只读 MCP & Skill 规范</span>
+                <span class="mg-pill">📊 双轨 2σ / MAD</span>
+                <span class="mg-pill">⚖️ LMDI-I 三因子</span>
+                <span class="mg-pill">🧮 真期间 SQL 审计</span>
+                <span class="mg-pill">🧪 33 题 Eval</span>
+                <span class="mg-pill">🔌 只读 MCP & Skill</span>
             </div>
         </div>
         """,
@@ -700,7 +703,7 @@ def main() -> None:
             "🔍 单日归因与人工复核",
             "🧪 33 题统计学 Eval",
             "📤 上传自定义 CSV",
-            "🔌 MCP 协议演示 (简版)",
+            "🔌 MCP 工具链调试",
         ]
     )
 
@@ -715,7 +718,7 @@ def main() -> None:
         with k2:
             render_kpi_card("参数法 2σ 候选", f"{s['candidate_days']} 天", sub="超同星期 μ ± k·s 界限", badge="待人工复核", badge_tone="red", accent="rose")
         with k3:
-            render_kpi_card("稳健 MAD 掩蔽预警", f"{s['masked_by_contamination_days']} 天", sub="参数法被历史极端点掩蔽漏报", badge="抗基线污染", badge_tone="purple", accent="purple")
+            render_kpi_card("稳健 MAD 掩蔽预警", f"{s['masked_by_contamination_days']} 天", sub="历史极端点掩蔽漏报", badge="抗基线污染", badge_tone="purple", accent="purple")
         with k4:
             render_kpi_card("未观测缺失日", f"{s['unobserved_days']} 天", sub="显式标 unobserved", badge="绝不补零", badge_tone="amber", accent="amber")
 
@@ -864,7 +867,7 @@ def main() -> None:
             render_evidence_visuals(evidence, key_prefix="day")
 
         with st.container(border=True):
-            st.markdown("#### 📌 同期内部线索（仅相关线索，非已证实因果）")
+            st.markdown("#### 📌 同期运营活动与变更记录")
             events = (evidence.get("operational_clues") or {}).get("active_events") or []
             if events:
                 st.dataframe(pd.DataFrame(events), width="stretch", hide_index=True)
@@ -919,8 +922,8 @@ def main() -> None:
         eval_summary = run_benchmark(write_outputs=False)
         render_verdict_banner(
             "success",
-            "🧪 口径说明：统计防线合规通过率（Guardrail Compliance Rate，非线上业务预测准确率）",
-            "本评测校验引擎在 11 类确定性统计与口径陷阱上是否严格防错；法定节假日偏移、温水煮青蛙慢漂移及强增长趋势属于已知边界，需结合周/月趋势、人工复核或后续扩展模型（如 EWMA/CUSUM、STL 去趋势）。",
+            "🧪 统计学边界基准评测（11 类 33 题）",
+            "在同一批 33 个确定性统计边界与口径用例上，横向对比 Global Z-Score、Rolling 7-Day 与 MetricGuard 引擎的表现。",
         )
         e1, e2, e3 = st.columns(3)
         with e1:
@@ -1043,8 +1046,8 @@ def main() -> None:
             st.session_state["agent_query"] = PRESET_PROMPTS[0]["prompt"]
 
         with st.container(border=True):
-            st.markdown("#### 🔌 轻量 MCP 工具调用演示（供查看 JSON-RPC 接口结构）")
-            st.caption("注：本页仅作为 MCP 只读工具链的简化演示入口；真实自然语言编排建议将本仓库挂载到 Claude Desktop / Cursor / Antigravity 等原生 Agent 客户端使用。")
+            st.markdown("#### 🔌 MCP 只读工具链调试（JSON-RPC 2.0）")
+            st.caption("在线调用只读 MCP 工具并查看完整 JSON-RPC 2.0 请求与响应；生产环境可直接挂载至 Claude Desktop、Cursor 等原生 MCP 客户端。")
 
             p_cols = st.columns(len(PRESET_PROMPTS))
             for col, item in zip(p_cols, PRESET_PROMPTS):
