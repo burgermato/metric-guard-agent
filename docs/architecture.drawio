@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" modified="2026-12-26T03:46:00.000Z" agent="MetricGuard" version="24.7.17" type="device">
   <diagram id="metric-guard-mcm-paper" name="MetricGuard Structure">
-    <mxGraphModel dx="1320" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="700" math="0" shadow="0">
+    <mxGraphModel dx="1320" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="664" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -139,11 +139,6 @@
         </mxCell>
         <mxCell id="pd_cap" value="&lt;b&gt;(d) 模块三：非加总真期间 SQL 审计与人工复核闭环 (HITL)&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=13;" vertex="1" parent="1">
           <mxGeometry x="332" y="614" width="806" height="26" as="geometry" />
-        </mxCell>
-
-        <!-- Figure Title -->
-        <mxCell id="fig_cap" value="&lt;b style=&quot;font-size:16px;&quot;&gt;Figure 1: MetricGuard 经营指标统计学防线与异动归因总体框架&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
-          <mxGeometry x="22" y="658" width="1116" height="30" as="geometry" />
         </mxCell>
 
         <!-- Key Connectors -->
