@@ -13,7 +13,7 @@ Agent Skill 五步标准化 SOP · 只读 MCP 工具链 · 双轨 2σ / 稳健 M
 ![Eval](https://img.shields.io/badge/Eval-33%2F33%20Pass-16a34a)
 [![License: MIT](https://img.shields.io/badge/License-MIT-64748b)](LICENSE)
 
-[核心特性](#核心特性) · [系统架构](#系统架构) · [Agent Skill 与 MCP 接入](#agent-skill-与-mcp-接入) · [快速开始](#快速开始) · [基准评测](#基准评测) · [Roadmap](#roadmap)
+[核心特性](#核心特性) · [工作流程](#工作流程) · [Agent Skill 与 MCP 接入](#agent-skill-与-mcp-接入) · [快速开始](#快速开始) · [基准评测](#基准评测) · [Roadmap](#roadmap)
 
 </div>
 
@@ -21,17 +21,17 @@ Agent Skill 五步标准化 SOP · 只读 MCP 工具链 · 双轨 2σ / 稳健 M
 
 ## 核心特性
 
-- **标准化 Agent Skill（[`skill/SKILL.md`](skill/SKILL.md)）**：内置「口径确认 → 只读审计 → 双轨基线检测 → 无残差归因与人货场拆解 → 人工复核闭环」五步 SOP，约束 AI Agent 全程调用确定性工具完成取数与计算，输出带证据 `SHA-256` 摘要的可追溯报告。
+- **标准化 Agent Skill（[`skill/SKILL.md`](skill/SKILL.md)）**：内置「口径确认 → 只读审计 → 双轨基线扫描 → 无残差拆解与线索关联 → 人工复核定因」五步 SOP，引导 AI Agent 全程调用确定性工具完成取数与计算，输出带证据 `SHA-256` 摘要的可追溯报告。
 - **零依赖只读 MCP Server**：基于 Python 标准库实现 JSON-RPC 2.0 over stdio，暴露 6 个只读分析工具与 Skill 文档资源；数据库强制 `PRAGMA query_only = ON` 与参数化查询，支持直接挂载到 Claude Desktop、Cursor、Antigravity 等 Agent 客户端。
 - **双轨同星期异动检测**：以目标日前 8 周同星期为基线，严格截断 `d < target_date` 防止未来数据泄漏；并行运行参数法（`μ ± 2s, ddof=1`）与稳健法（`Median ± 3σ_MAD`），天然消除周期性误报，并自动检出历史大促/故障污染点及方差膨胀倍数（`s / σ_MAD`），突破掩蔽效应。
 - **LMDI-I 三因子无残差分解与严格对账**：将 `GMV = 购买人数 (U) × 人均频次 (F) × 客单价 (A)` 精确分解至总增量（残差 `≤ 1e-10`），同步支持 `S = N × A` 对称二因子分解；维度关联强制 `LEFT JOIN` 保留 `UNKNOWN` 分组，并校验每维 `ΣΔg == ΔTotal`（误差 `≤ 1e-8`）。
-- **非加总指标真期间 SQL 审计与缺数保护**：缺失日显式标记 `unobserved` 绝不补零；拦截 `distinct_count` 日累加与 `ratio` 日简单平均误算，通过只读 SQL 回源执行真期间 `COUNT(DISTINCT)` 与加权核算，量化朴素聚合虚增率与增速扭曲（pp）。
+- **非加总指标真期间 SQL 审计与缺数保护**：缺失日显式标记 `unobserved` 不补零；拦截 `distinct_count` 日累加与 `ratio` 日简单平均误算，通过只读 SQL 回源执行真期间 `COUNT(DISTINCT)` 与加权核算，量化朴素聚合虚增率与增速扭曲（pp）。
 
 ---
 
-## 系统架构
+## 工作流程
 
-![MetricGuard 系统架构](docs/architecture.png)
+![MetricGuard 工作流程](docs/architecture.png)
 
 ---
 
@@ -49,8 +49,8 @@ Agent Skill 五步标准化 SOP · 只读 MCP 工具链 · 双轨 2σ / 稳健 M
 自然语言触发示例：
 
 ```text
-使用 MetricGuard Skill 排查 2026-06-20 的 GMV 是否存在被历史大促掩蔽的异常下跌，
-完成 LMDI 三因子与人货场拆解，并输出带 SQL 轨迹的人工复核报告。
+使用 MetricGuard Skill 扫描当前数据集近期的核心指标异动，
+对异常候选日做 LMDI-I 三因子与人货场结构拆解，检索同期运营线索并输出带 SQL 轨迹的人工复核报告。
 ```
 
 ### 2. 挂载只读 MCP Server
@@ -214,7 +214,7 @@ metric-guard-agent/
 ├── tests/                   # 单元测试与 MCP stdio 端到端集成测试
 ├── data/                    # 合成零售基准库（SQLite + Daily CSV）
 ├── app/streamlit_app.py     # 可选 Streamlit 交互式可视化验证台
-└── docs/architecture.png    # 系统架构图
+└── docs/architecture.png    # 接入 Skill 后的工作流程图
 ```
 
 ---
